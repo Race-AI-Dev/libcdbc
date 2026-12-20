@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" rx="12" fill="#1a1a1a"/>
+
+  <text x="450" y="32" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="18" font-weight="700">.cdbc binary layout</text>
+
+  <!-- Header section -->
+  <g transform="translate(20,50)">
+    <!-- Magic -->
+    <rect width="70" height="60" rx="6" fill="#d26e4b"/>
+    <text x="35" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">MAGIC</text>
+    <text x="35" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">"CDBC" 4B</text>
+
+    <!-- Version -->
+    <rect x="76" width="50" height="60" rx="6" fill="#5ba8b5"/>
+    <text x="101" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">VER</text>
+    <text x="101" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">u16</text>
+
+    <!-- Hash -->
+    <rect x="132" width="120" height="60" rx="6" fill="#7b7bff"/>
+    <text x="192" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">CONTENT HASH</text>
+    <text x="192" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">SHA-256  32B</text>
+
+    <!-- Embedded offset -->
+    <rect x="258" width="100" height="60" rx="6" fill="#a87bff"/>
+    <text x="308" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">EMBED OFF</text>
+    <text x="308" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">u64 (0=none)</text>
+
+    <!-- Metadata -->
+    <rect x="364" width="160" height="60" rx="6" fill="#e05050"/>
+    <text x="444" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">METADATA</text>
+    <text x="444" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">id, source, make/model</text>
+
+    <!-- Message index -->
+    <rect x="530" width="120" height="60" rx="6" fill="#5ba8b5"/>
+    <text x="590" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">MSG INDEX</text>
+    <text x="590" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">CAN IDs + offsets</text>
+
+    <!-- Message data -->
+    <rect x="656" width="140" height="60" rx="6" fill="#5bc66a"/>
+    <text x="726" y="26" text-anchor="middle" fill="#1a1a1a" font-family="monospace" font-size="10" font-weight="700">MESSAGE DATA</text>
+    <text x="726" y="44" text-anchor="middle" fill="#1a1a1a" font-family="monospace" font-size="9">signals, mux, labels</text>
+
+    <!-- Embedded sections -->
+    <rect x="802" width="58" height="60" rx="6" fill="#a87bff" stroke="#fff" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="831" y="26" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">EMBED</text>
+    <text x="831" y="44" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">optional</text>
+  </g>
+
+  <!-- Arrow from EMBED OFF to EMBED sections -->
+  <path d="M328,110 C328,140 831,140 831,110" stroke="#a87bff" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arr2)"/>
+  <defs>
+    <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#a87bff"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <g transform="translate(20,135)">
+    <rect width="860" height="105" rx="8" fill="#222"/>
+
+    <text x="20" y="24" fill="#d26e4b" font-family="monospace" font-size="11" font-weight="700">Header</text>
+    <text x="90" y="24" fill="#999" font-family="system-ui,sans-serif" font-size="12">Magic bytes, format version, SHA-256 content hash and offset to the optional source section.</text>
+
+    <text x="20" y="50" fill="#5ba8b5" font-family="monospace" font-size="11" font-weight="700">Index</text>
+    <text x="90" y="50" fill="#999" font-family="system-ui,sans-serif" font-size="12">Sorted by CAN ID. Each entry stores a 32-bit CAN ID and a 64-bit offset to the message.</text>
+
+    <text x="20" y="76" fill="#5bc66a" font-family="monospace" font-size="11" font-weight="700">Data</text>
+    <text x="90" y="76" fill="#999" font-family="system-ui,sans-serif" font-size="12">Each message defines the signal bits, scaling, composites, multiplexing and value tables.</text>
+
+    <text x="20" y="98" fill="#a87bff" font-family="monospace" font-size="11" font-weight="700">Embed</text>
+    <text x="90" y="98" fill="#999" font-family="system-ui,sans-serif" font-size="12">Optional DBC source and mapping JSON. The header offset is zero when no source is embedded.</text>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#bbb"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="340" rx="12" fill="#fff"/>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="18" font-weight="700">libcdbc pipeline</text>
+
+  <!-- Input cards -->
+  <g transform="translate(30,60)">
+    <rect width="160" height="80" rx="8" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+    <text x="80" y="28" text-anchor="middle" fill="#d26e4b" font-family="monospace" font-size="11" font-weight="700">DBC</text>
+    <text x="80" y="48" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="14" font-weight="600">bench.dbc</text>
+    <text x="80" y="66" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">signals, bits, mux, units</text>
+  </g>
+
+  <g transform="translate(30,155)">
+    <rect width="160" height="80" rx="8" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+    <text x="80" y="28" text-anchor="middle" fill="#5ba8b5" font-family="monospace" font-size="11" font-weight="700">MAP</text>
+    <text x="80" y="48" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="14" font-weight="600">bench.map</text>
+    <text x="80" y="66" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">ShaftSpeed → RPM</text>
+  </g>
+
+  <g transform="translate(30,250)">
+    <rect width="160" height="80" rx="8" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+    <text x="80" y="28" text-anchor="middle" fill="#6060cc" font-family="monospace" font-size="11" font-weight="700">REGISTRY</text>
+    <text x="80" y="48" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="14" font-weight="600">signals.json</text>
+    <text x="80" y="66" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">RPM → ID 1</text>
+  </g>
+
+  <!-- Arrows to compiler -->
+  <line x1="190" y1="100" x2="270" y2="170" stroke="#bbb" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="190" y1="195" x2="270" y2="195" stroke="#bbb" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="190" y1="290" x2="270" y2="220" stroke="#bbb" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Compiler box -->
+  <g transform="translate(280,130)">
+    <rect width="200" height="130" rx="10" fill="#d26e4b"/>
+    <text x="100" y="30" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12" font-weight="700">cdbc-compile</text>
+    <line x1="20" y1="44" x2="180" y2="44" stroke="#fff" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="100" y="66" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="11">parse DBC</text>
+    <text x="100" y="82" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="11">apply mapping</text>
+    <text x="100" y="98" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="11">sort + hash + emit</text>
+    <text x="100" y="120" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="11">--embed-source (optional)</text>
+  </g>
+
+  <!-- Arrow to output -->
+  <line x1="480" y1="195" x2="540" y2="195" stroke="#bbb" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Output card -->
+  <g transform="translate(550,140)">
+    <rect width="140" height="110" rx="8" fill="#fff" stroke="#d26e4b" stroke-width="2"/>
+    <text x="70" y="28" text-anchor="middle" fill="#d26e4b" font-family="monospace" font-size="11" font-weight="700">OUTPUT</text>
+    <text x="70" y="50" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="15" font-weight="700">bench.cdbc</text>
+    <text x="70" y="70" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">compiled schema</text>
+    <text x="70" y="84" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">SHA-256 checksum</text>
+    <text x="70" y="98" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">336 bytes</text>
+  </g>
+
+  <!-- Arrow to decoder -->
+  <line x1="690" y1="195" x2="740" y2="195" stroke="#bbb" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Decoder card -->
+  <g transform="translate(750,110)">
+    <rect width="130" height="170" rx="8" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+    <text x="65" y="24" text-anchor="middle" fill="#5ba8b5" font-family="monospace" font-size="11" font-weight="700">RUNTIME</text>
+    <text x="65" y="46" text-anchor="middle" fill="#333" font-family="system-ui,sans-serif" font-size="13" font-weight="600">cdbc_decode</text>
+    <line x1="15" y1="56" x2="115" y2="56" stroke="#ddd" stroke-width="1"/>
+    <text x="65" y="76" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">CAN ID lookup</text>
+    <text x="65" y="92" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">mux dispatch</text>
+    <text x="65" y="108" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">physical values</text>
+    <text x="65" y="124" text-anchor="middle" fill="#585858" font-family="system-ui,sans-serif" font-size="11">value labels</text>
+    <line x1="15" y1="136" x2="115" y2="136" stroke="#ddd" stroke-width="1"/>
+    <text x="21" y="155" fill="#d26e4b" font-family="monospace" font-size="9">C</text>
+    <text x="36" y="155" fill="#5ba8b5" font-family="monospace" font-size="9">Swift</text>
+    <text x="68" y="155" fill="#c88020" font-family="monospace" font-size="9">Python</text>
+    <text x="106" y="155" fill="#6060cc" font-family="monospace" font-size="9">Kt</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="50" viewBox="0 0 900 50">
+    <path d="M900,8L900,42C900,46.415 896.415,50 892,50L8,50C3.585,50 0,46.415 0,42L0,8C0,3.585 3.585,0 8,0L892,0C896.415,0 900,3.585 900,8Z" style="fill:white;"/>
+    <g transform="matrix(0.44,0,0,0.44,283.456,8.09909)">
+        <path d="M31.902,31.902C31.902,14.246 17.656,0 0,0L0,11.941C11.004,11.941 19.961,20.898 19.961,31.902C19.961,42.906 11.004,51.863 0,51.863L0,63.809L0.085,63.809L0,63.809L11.941,75.75L28.918,75.75L13.734,60.652C24.48,55.531 31.902,44.613 31.902,31.902Z" style="fill:rgb(210,110,75);fill-rule:nonzero;"/>
+    </g>
+    <text x="321" y="30" font-family="system-ui,sans-serif" font-size="12" fill="#333">Copyright © 2026 Race-AI. Released under the MIT License.</text>
+</svg>

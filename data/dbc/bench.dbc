@@ -1,0 +1,15 @@
+VERSION "Race-AI synthetic bench 1"
+
+NS_ :
+
+BS_:
+
+BU_: Bench Gauge
+
+BO_ 801 Instruments: 8 Bench
+ SG_ ShaftSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" Gauge
+ SG_ RoadSpeed : 16|16@1+ (0.01,0) [0|655.35] "km/h" Gauge
+ SG_ WheelAngle : 32|16@1+ (0.1,0) [0|6553.5] "deg" Gauge
+ SG_ Left : 48|1@1+ (1,0) [0|1] "" Gauge
+
+CM_ "Synthetic example created for libcdbc. No production vehicle is represented.";

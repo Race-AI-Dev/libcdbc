@@ -1,0 +1,4 @@
+module Clibcdbc {
+    header "cdbc/cdbc.h"
+    export *
+}

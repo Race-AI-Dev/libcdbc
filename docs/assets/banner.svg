@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200">
+  <rect width="900" height="200" rx="12" fill="#fff"/>
+
+  <!-- Subtle signal waveform decoration -->
+  <g opacity="0.12" stroke="#d26e4b" stroke-width="2" fill="none">
+    <path d="M0,140 L40,140 L45,80 L50,140 L90,140 L95,60 L100,140 L140,140 L145,90 L150,140 L190,140 L195,70 L200,140 L240,140"/>
+    <path d="M260,140 L300,140 L305,85 L310,140 L350,140 L355,55 L360,140 L400,140 L405,95 L410,140 L450,140 L455,65 L460,140 L500,140"/>
+    <path d="M520,140 L560,140 L565,75 L570,140 L610,140 L615,50 L620,140 L660,140 L665,88 L670,140 L710,140 L715,58 L720,140 L760,140"/>
+    <path d="M780,140 L820,140 L825,82 L830,140 L870,140 L875,45 L880,140 L900,140"/>
+  </g>
+
+  <!-- Sine waves: different colors, amplitudes, frequencies -->
+  <g fill="none">
+    <path opacity="0.10" stroke="#4ecb71" stroke-width="1.5"
+      d="M0,120 C60,60 120,180 180,120 C240,60 300,180 360,120 C420,60 480,180 540,120 C600,60 660,180 720,120 C780,60 840,180 900,120"/>
+    <path opacity="0.08" stroke="#4a9eff" stroke-width="1.2"
+      d="M0,130 C35,60 70,190 105,130 C140,60 175,190 210,130 C245,60 280,190 315,130 C350,60 385,190 420,130 C455,60 490,190 525,130 C560,60 595,190 630,130 C665,60 700,190 735,130 C770,60 805,190 840,130 C875,60 900,130 900,130"/>
+    <path opacity="0.07" stroke="#e8c040" stroke-width="1"
+      d="M0,140 C20,100 40,180 60,140 C80,100 100,180 120,140 C140,100 160,180 180,140 C200,100 220,180 240,140 C260,100 280,180 300,140 C320,100 340,180 360,140 C380,100 400,180 420,140 C440,100 460,180 480,140 C500,100 520,180 540,140 C560,100 580,180 600,140 C620,100 640,180 660,140 C680,100 700,180 720,140 C740,100 760,180 780,140 C800,100 820,180 840,140 C860,100 880,180 900,140"/>
+    <path opacity="0.07" stroke="#5ba8b5" stroke-width="1.8"
+      d="M0,110 C75,30 150,190 225,110 C300,30 375,190 450,110 C525,30 600,190 675,110 C750,30 825,190 900,110"/>
+    <path opacity="0.06" stroke="#a87bff" stroke-width="1"
+      d="M0,150 C45,100 90,190 135,150 C180,100 225,190 270,150 C315,100 360,190 405,150 C450,100 495,190 540,150 C585,100 630,190 675,150 C720,100 765,190 810,150 C855,100 900,150 900,150"/>
+  </g>
+
+  <!-- Bit pattern decoration -->
+  <g opacity="0.06" fill="#999" font-family="monospace" font-size="11">
+    <text x="30" y="185">01001000 11010010 00101110 01001011 10110100 01101000 11100010 00011010 01010110 10001101</text>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">
+    <tspan fill="#333">lib</tspan><tspan fill="#d26e4b">cdbc</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="450" y="112" text-anchor="middle" fill="#888" font-family="system-ui,sans-serif" font-size="18">Compiled DBC for CAN signal decoding</text>
+
+  <!-- Pills -->
+  <g transform="translate(258,130)">
+    <rect width="44" height="22" rx="11" fill="#d26e4b"/>
+    <text x="22" y="15" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">C11</text>
+
+    <rect x="52" width="70" height="22" rx="11" fill="#eee"/>
+    <text x="87" y="15" text-anchor="middle" fill="#666" font-family="monospace" font-size="10">zero deps</text>
+
+    <rect x="130" width="56" height="22" rx="11" fill="#eee"/>
+    <text x="158" y="15" text-anchor="middle" fill="#5ba8b5" font-family="monospace" font-size="10">Swift</text>
+
+    <rect x="194" width="62" height="22" rx="11" fill="#eee"/>
+    <text x="225" y="15" text-anchor="middle" fill="#c88020" font-family="monospace" font-size="10">Python</text>
+
+    <rect x="264" width="60" height="22" rx="11" fill="#eee"/>
+    <text x="294" y="15" text-anchor="middle" fill="#6060cc" font-family="monospace" font-size="10">Kotlin</text>
+
+    <rect x="332" width="46" height="22" rx="11" fill="#eee"/>
+    <text x="355" y="15" text-anchor="middle" fill="#666" font-family="monospace" font-size="10">MIT</text>
+  </g>
+</svg>
