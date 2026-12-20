@@ -1,0 +1,12 @@
+{
+  "ShaftSpeed": "RPM",
+  "RoadSpeed": "VehicleSpeed",
+  "WheelAngle": "SteeringAngle",
+  "_composites": {
+    "SteeringAngle": {
+      "magnitude": "WheelAngle",
+      "sign": "Left",
+      "negate_when": 1
+    }
+  }
+}

@@ -1,0 +1,14 @@
+build*/
+cmake-build-*/
+.cache/
+*.o
+.DS_Store
+compile_commands.json
+.build/
+.swiftpm/
+/bindings/swift/.build
+/bindings/swift/libcdbc.xcframework
+/bindings/python/__pycache__
+/bindings/python/libcdbc.dylib
+/bindings/python/libcdbc.so
+/bindings/python/cdbc.dll

@@ -1,0 +1,20 @@
+VERSION "Race-AI Mode 01 six PID example"
+
+NS_ :
+
+BS_:
+
+BU_: Tester ECU
+
+BO_ 2024 OBD2_Mode01_Response: 8 ECU
+ SG_ Length      : 0|8@1+ (1,0) [0|255] "" Tester
+ SG_ Mode        : 8|8@1+ (1,0) [0|255] "" Tester
+ SG_ PID M       : 16|8@1+ (1,0) [0|255] "" Tester
+ SG_ CoolantTemp         m5   : 24|8@1+ (1,-40)          [-40|215]      "C"    Tester
+ SG_ IntakeMAP           m11  : 24|8@1+ (1,0)            [0|255]        "kPa"  Tester
+ SG_ RPM                 m12  : 31|16@0+ (0.25,0)        [0|16383.75]   "rpm"  Tester
+ SG_ VehicleSpeed        m13  : 24|8@1+ (1,0)            [0|255]        "km/h" Tester
+ SG_ Throttle            m17  : 24|8@1+ (0.392156863,0)  [0|100]        "%"    Tester
+ SG_ RunTime             m31  : 31|16@0+ (1,0)           [0|65535]      "s"    Tester
+
+CM_ "Example for a single ECU. Supply Mode 01 replies with byte 1 equal to 0x41.";

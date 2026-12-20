@@ -1,0 +1,8 @@
+{
+  "RPM": "RPM",
+  "VehicleSpeed": "VehicleSpeed",
+  "Throttle": "ThrottlePosition",
+  "CoolantTemp": "CoolantTemp",
+  "IntakeMAP": "ManifoldPressure",
+  "RunTime": "EngineRunTime"
+}

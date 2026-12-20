@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Signal report · libcdbc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#191d22;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header>div{max-width:1120px;padding:0 32px;margin:auto}header{background:#191d22;color:#fff}header>div,nav,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}header>div{height:64px}
+.logo{font-weight:750;letter-spacing:-.7px;font-size:23px}.logo:before{content:"";display:inline-block;width:8px;height:17px;background:#ff6534;transform:skew(-22deg);margin-right:10px}
+.mono,.tag,pre,.bytes,input.code{font-family:ui-monospace,"SF Mono",Menlo,monospace} .tag{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.dot{color:#83ddc1}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;line-height:1.05;margin:38px 0 12px}h2{font-size:19px;letter-spacing:-.025em;margin:0}
+p{margin:0 0 14px;color:#505961}.intro{max-width:690px}.cols{display:grid;grid-template-columns:1.06fr 1fr;gap:36px;margin:30px 0}
+form{display:grid;gap:16px;min-width:0}label{display:block;font-size:14px;font-weight:620}input{display:block;color:inherit;line-height:1.4;font-family:inherit;font-size:16px;font-weight:400;width:100%;min-width:0;padding:11px 12px;background:white;border:1px solid #b9c0c3;border-radius:6px;margin-top:5px}input::placeholder{color:#70787d}input:focus,button:focus-visible{outline:3px solid #2772bc;outline-offset:2px}
+.pair,.trio{display:grid;gap:12px;grid-template-columns:1fr 1fr}.frame{grid-template-columns:1fr 2.3fr}.trio{grid-template-columns:1.3fr 1fr 1fr}.help{font-size:14px;line-height:1.45;margin:0;color:#505961}
+aside{min-width:0;background:#1a2026;color:#fff;border-radius:12px;padding:24px;align-self:start}aside p{color:#cbd4dc;font-size:14px}aside .tag{color:#98a8b8}
+.bytes{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px 0 8px;font-size:clamp(15px,1.65vw,21px);text-align:center;font-weight:600}
+.bytes span{background:#2e3841;color:#ffa581;border-radius:4px;padding:10px 0}.bytes span:empty:after{content:'··';color:#87929d}
+pre{font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 24px;padding-top:16px;border-top:1px solid #434c54;min-height:185px}
+button{font:inherit;font-size:14px;font-weight:650;padding:10px 15px;cursor:pointer;color:#171c21;background:#ff8056;border:none;border-radius:6px}button:hover{filter:brightness(1.08)}button.secondary{background:transparent;border:1px solid #a8b1b6;color:inherit}button:disabled{opacity:.56;cursor:default}
+nav{justify-content:flex-start;flex-wrap:wrap}.link{font-size:14px;padding:4px 0;border:none;background:transparent;color:#145b74;text-decoration:underline;text-underline-offset:4px}
+#status{min-height:22px;margin:12px 0 0;color:#a7d9d0}#status.error{color:#ffb89c}
+footer{border-top:1px solid #c8cdcf;padding:18px 0 30px;color:#505961;font-size:14px}strong{color:#191d22}
+@media(max-width:790px){.cols{grid-template-columns:1fr;gap:24px}main,header>div{padding:0 18px}aside{padding:17px}.bytes{font-size:17px}.trio{grid-template-columns:1fr 1fr}.trio label:first-child{grid-column:1/-1}h1{margin-top:26px}}
+@media(max-width:480px){.pair{grid-template-columns:1fr}header .tag{font-size:10px}.bytes{font-size:15px;gap:4px}.row{flex-wrap:wrap}nav button{flex:auto;padding:10px}input.code{font-size:15px}}
+</style>
+<header><div><span class="logo">libcdbc</span><span class="tag"><span class="dot">●</span> Offline report</span></div></header>
+<main>
+<h1>Check one signal.</h1>
+<p class="intro">Pair one recorded CAN frame with a reading from a separate instrument at the same moment. A mismatch is useful too.</p>
+<div class="cols">
+<form id="report" autocomplete="off">
+<div class="row"><h2>Your observation</h2><nav><button type="button" class="link" id="example">Load example</button><button type="reset" class="link">Clear</button></nav></div>
+<label>Vehicle or test setup<input name="vehicle" maxlength="90" placeholder="Model, year, engine or bench setup" required></label>
+<div class="pair frame">
+<label>CAN ID in hex<input class="code" name="can" maxlength="10" placeholder="0x7E8" required></label>
+<label>Payload in hex<input class="code" name="payload" maxlength="32" placeholder="04 41 0C 2E E0 00 00 00" required></label>
+</div>
+<div class="trio">
+<label>Signal<input name="signal" maxlength="48" placeholder="RPM" required></label>
+<label>Reading<input name="value" type="number" step="any" placeholder="3000" required></label>
+<label>Unit<input name="unit" maxlength="18" placeholder="rpm" required></label>
+</div>
+<label>How did you measure it?<input name="reference" maxlength="140" placeholder="Tachometer at a steady speed, within 50 rpm" required></label>
+<label>Additional context (optional)<input name="context" maxlength="200" placeholder="Bus, conditions or what the decoder reported"></label>
+<p class="help">Use data you can share. Remove VINs, GPS data, precise timestamps and personal identifiers. Keep full logs and private databases local.</p>
+</form>
+<aside>
+<div class="row"><h2>Signal report</h2><span class="tag" id="counter">0 / 8 bytes</span></div>
+<div class="bytes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p>Review the text below before sharing it.</p>
+<pre id="draft"></pre>
+<nav><button id="save" type="button" disabled>Save Markdown</button><button id="copy" type="button" class="secondary" disabled>Copy report</button></nav>
+<p id="status" role="status" aria-live="polite"></p>
+</aside>
+</div>
+<footer><strong>Nothing is sent.</strong> This page formats your observation locally. A maintainer can replay it with libcdbc. A second reading at a different value helps check the scale.</footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('report'), draft = byId('draft'), notice = byId('status');
+const cells = document.querySelectorAll('.bytes span');
+const show = (text, error=false) => { notice.textContent = text; notice.classList.toggle('error',error); };
+const content = key => form.elements.namedItem(key).value.trim();
+const clean = key => content(key).replace(/[\r\n]/g,' ').replaceAll(String.fromCharCode(96),"'") || '—';
+function update(){
+  const id=content('can').replace(/^0x/i,'').toUpperCase();
+  const hex=content('payload').toUpperCase();
+  const validID = /^[0-9A-F]{1,8}$/.test(id) && parseInt(id,16)<=0x1fffffff;
+  const validData = /^(?:[A-F0-9]{2}\s*){1,8}$/.test(hex);
+  const bytes = validData ? hex.match(/[0-9A-F]{2}/g) : [];
+  cells.forEach((cell,i)=>cell.textContent=bytes[i]||'');
+  byId('counter').textContent=bytes.length+' / 8 bytes';
+  const reading = clean('value')+' '+clean('unit');
+  const quote = String.fromCharCode(96);
+  const lines=['## Signal observation','', 'Setup — '+clean('vehicle'),
+    'CAN ID — '+(validID?'0x'+id:'—'), 'Bytes — '+(bytes.join(' ')||'—'),
+    'Signal — '+clean('signal'), 'Reading — '+reading,
+    'Reference — '+clean('reference')];
+  if(content('context')) lines.push('Notes — '+clean('context'));
+  draft.textContent=lines.map((s,i)=>i<2?s:quote+s+quote+'  ').join('\n');
+  const valid=validID && validData && form.checkValidity() && ['vehicle','signal','unit','reference'].every(content);
+  byId('save').disabled = byId('copy').disabled = !valid;
+  if(content('can')&&!validID) show('Use a hexadecimal CAN ID from 0 to 1FFFFFFF.',true);
+  else if(hex&&!validData) show('Enter one to eight complete hex bytes.',true);
+  else show(valid?'Ready to save locally.':'Fill in the required fields to save a report.');
+}
+form.addEventListener('input',update);
+form.addEventListener('submit',event=>event.preventDefault());
+form.addEventListener('reset',()=>setTimeout(update,0));
+byId('example').onclick=()=>{
+  const sample={vehicle:'Synthetic bench example',can:'0x321',payload:'E0 2E 58 1B 7B 00 01 00',signal:'RPM',value:'3000',unit:'rpm',reference:'Bench generator set to 3000 rpm',context:'Synthetic test vector for bench.cdbc'};
+  if([...form.querySelectorAll('input')].some(input=>input.value) && !confirm('Replace the current observation with the example?'))return;
+  for(const [key,value] of Object.entries(sample))form.elements.namedItem(key).value=value;
+  update();
+};
+byId('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([draft.textContent+'\n'],{type:'text/markdown'}));
+  link.download='libcdbc-signal.md';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);show('Report prepared for download.');
+};
+byId('copy').onclick=async()=>{
+  try { await navigator.clipboard.writeText(draft.textContent); show('Copied to your clipboard.'); }
+  catch { const r=document.createRange();r.selectNodeContents(draft);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Text selected. Press ⌘C or Ctrl+C to copy.'); }
+};
+update();
+</script>
+</html>
